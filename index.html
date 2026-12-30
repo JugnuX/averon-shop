@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVÉRON — Fashion & Style</title>
+<meta name="description" content="AVÉRON – Entdecke moderne Fashion, Streetwear und zeitlose Styles.">
+<style>
+:root {
+  --bg:#080b10;
+  --panel:#101620;
+  --panel2:#151e2a;
+  --text:#f4f3ef;
+  --muted:#929ba8;
+  --gold:#c8ad78;
+  --line:#26303c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,11,16,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar{
+  max-width:1300px;margin:auto;padding:17px 5%;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.logo{
+  color:var(--gold);font-size:27px;font-weight:800;
+  letter-spacing:6px;text-decoration:none;
+}
+.nav{display:flex;gap:25px;align-items:center}
+.nav a{
+  color:#d5d8dd;text-decoration:none;font-size:13px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.nav a:hover{color:var(--gold)}
+.header-actions{display:flex;gap:10px}
+.icon-btn{
+  background:var(--panel);border:1px solid var(--line);
+  color:var(--text);padding:10px 13px;border-radius:8px;
+}
+.icon-btn:hover{border-color:var(--gold)}
+.hero{
+  min-height:510px;display:flex;align-items:center;
+  background:
+  linear-gradient(90deg,rgba(5,8,13,.96),rgba(5,8,13,.55),rgba(5,8,13,.15)),
+  url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85") center/cover;
+  border-bottom:1px solid var(--line);
+}
+.hero-content{max-width:1300px;width:100%;margin:auto;padding:70px 7%}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px}
+.hero h1{font-size:clamp(44px,7vw,82px);line-height:1.02;margin:20px 0}
+.hero p{color:#c0c5cc;max-width:440px;line-height:1.8}
+.primary-btn{
+  display:inline-block;margin-top:22px;padding:15px 25px;
+  border:0;border-radius:3px;background:var(--gold);
+  color:#101318;font-weight:bold;text-decoration:none;
+  letter-spacing:1px;
+}
+.primary-btn:hover{background:#e0c999}
+main{max-width:1300px;margin:auto;padding:65px 5%}
+.section-heading{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:20px;margin-bottom:28px;
+}
+.section-heading h2{font-size:30px;margin:0}
+.section-heading p{color:var(--muted);font-size:13px}
+.filters{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;
+}
+.filter-btn,.filter-select{
+  color:#dce0e5;background:var(--panel);
+  border:1px solid var(--line);border-radius:5px;
+  padding:11px 15px;
+}
+.filter-btn.active,.filter-btn:hover{
+  border-color:var(--gold);color:var(--gold);
+}
+.filter-select{outline:none}
+.search-row{display:flex;gap:10px;margin-bottom:30px}
+.search-row input{
+  flex:1;min-width:0;background:var(--panel);
+  border:1px solid var(--line);border-radius:5px;
+  color:white;padding:14px 16px;outline:none;
+}
+.search-row input:focus{border-color:var(--gold)}
+.product-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+}
+.product-card{
+  position:relative;background:var(--panel);
+  border:1px solid var(--line);border-radius:7px;overflow:hidden;
+  transition:transform .2s,border-color .2s;
+}
+.product-card:hover{transform:translateY(-4px);border-color:#6d6048}
+.product-image{
+  height:270px;position:relative;background:#171d26;overflow:hidden;
+}
+.product-image img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .4s;
+}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.tag{
+  position:absolute;top:12px;left:12px;
+  background:var(--gold);color:#101318;
+  padding:6px 9px;font-size:10px;font-weight:bold;
+  letter-spacing:1px;
+}
+.heart{
+  position:absolute;top:10px;right:10px;
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid #ffffff44;background:#101318bb;
+  color:white;font-size:19px;
+}
+.heart.active{color:#e77b88}
+.product-info{padding:16px}
+.brand{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.product-info h3{font-size:15px;margin:8px 0}
+.product-bottom{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:bold}
+.details-btn{
+  background:transparent;border:1px solid var(--line);
+  color:var(--text);padding:8px 10px;border-radius:4px;
+}
+.details-btn:hover{border-color:var(--gold);color:var(--gold)}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+.promo{
+  margin:65px 0;background:linear-gradient(120deg,#111b25,#17251f);
+  border:1px solid var(--line);padding:45px;text-align:center;
+}
+.promo h2{font-size:30px;margin:0 0 12px}
+.promo p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:35px 5%;color:var(--muted)}
+.footer-inner{
+  max-width:1300px;margin:auto;display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.footer-logo{color:var(--gold);letter-spacing:4px;font-weight:bold}
+footer small{line-height:1.7}
+.overlay{
+  position:fixed;inset:0;background:#000b;z-index:30;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.show{display:flex}
+.modal{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;width:min(760px,100%);max-height:90vh;
+  overflow:auto;position:relative;
+}
+.close{
+  position:absolute;right:14px;top:12px;
+  background:#202936;border:0;color:white;
+  width:36px;height:36px;border-radius:50%;font-size:20px;z-index:2;
+}
+.modal-content{padding:28px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.detail-layout img{width:100%;height:390px;object-fit:cover;border-radius:5px}
+.detail-layout h2{margin-top:10px}
+.detail-layout p{color:var(--muted);line-height:1.7}
+.size-list{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.size-btn{
+  background:var(--bg);border:1px solid var(--line);
+  color:white;padding:10px 15px;border-radius:4px;
+}
+.size-btn.selected{border-color:var(--gold);color:var(--gold)}
+.add-btn{
+  width:100%;padding:14px;background:var(--gold);
+  border:0;border-radius:4px;font-weight:bold;margin-top:15px;
+}
+.drawer{
+  position:fixed;right:0;top:0;height:100%;width:min(420px,100%);
+  background:var(--panel);z-index:40;border-left:1px solid var(--line);
+  padding:25px;transform:translateX(110%);transition:transform .25s;
+  overflow:auto;
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer-head h2{font-size:22px}
+.cart-item{
+  display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line);
+}
+.cart-item img{width:75px;height:90px;object-fit:cover;border-radius:4px}
+.cart-item p{margin:5px 0;color:var(--muted);font-size:13px}
+.remove-btn{background:none;border:0;color:#e58b8b;padding:5px 0}
+.cart-total{display:flex;justify-content:space-between;margin-top:22px;font-size:18px}
+.checkout-note{
+  color:var(--muted);font-size:12px;line-height:1.6;
+  margin-top:15px;
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+  background:var(--gold);color:#111;padding:13px 20px;
+  border-radius:5px;opacity:0;transition:.25s;z-index:60;
+  pointer-events:none;font-size:13px;font-weight:bold;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .nav{display:none}
+}
+@media(max-width:560px){
+  .product-grid{gap:12px}
+  .product-image{height:210px}
+  .product-info{padding:11px}
+  .hero{min-height:430px}
+  .hero-content{padding:45px 7%}
+  .section-heading{display:block}
+  .search-row{flex-direction:column}
+  .detail-layout{grid-template-columns:1fr}
+  .detail-layout img{height:280px}
+  .promo{padding:30px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="logo" href="#">AVÉRON</a>
+    <nav class="nav">
+      <a href="#shop">Shop</a>
+      <a href="#shop" onclick="setCategory('Kleidung')">Kleidung</a>
+      <a href="#shop" onclick="setCategory('Schuhe')">Schuhe</a>
+      <a href="#shop" onclick="setCategory('Accessoires')">Accessoires</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="showFavorites()">♡ <span id="favCount">0</span></button>
+      <button class="icon-btn" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE NEW FASHION DESTINATION</div>
+    <h1>DEFINE<br>YOUR STYLE.</h1>
+    <p>Entdecke moderne Looks, zeitlose Klassiker und neue Inspiration. Dein Style. Deine Entscheidung.</p>
+    <a class="primary-btn" href="#shop">JETZT ENTDECKEN</a>
+  </div>
+</section>
+
+<main id="shop">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">AVÉRON COLLECTION</div>
+      <h2>Entdecke die Kollektion</h2>
+    </div>
+    <p id="resultCount">Produkte entdecken</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="setCategory('Alle',this)">Alle</button>
+    <button class="filter-btn" onclick="setCategory('Kleidung',this)">Kleidung</button>
+    <button class="filter-btn" onclick="setCategory('Schuhe',this)">Schuhe</button>
+    <button class="filter-btn" onclick="setCategory('Accessoires',this)">Accessoires</button>
+  </div>
+
+  <div class="search-row">
+    <input id="search" type="search" placeholder="Suche nach Produkten oder Marken..." oninput="renderProducts()">
+    <select id="brandFilter" class="filter-select" onchange="renderProducts()">
+      <option value="Alle">Alle Marken</option>
+      <option>AVÉRON</option>
+      <option>Nike</option>
+      <option>Adidas</option>
+      <option>Puma</option>
+      <option>Prada</option>
+      <option>Gucci</option>
+    </select>
+    <select id="sortFilter" class="filter-select" onchange="renderProducts()">
+      <option value="default">Sortieren</option>
+      <option value="low">Preis aufsteigend</option>
+      <option value="high">Preis absteigend</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <section class="promo">
+    <div class="eyebrow">LESS BUT BETTER</div>
+    <h2>Style kennt keine Grenzen.</h2>
+    <p>Finde deinen Look. Entdecke neue Kombinationen. Sei du selbst.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">AVÉRON</div>
+      <small>Fashion. Identity. Confidence.</small>
+    </div>
+    <small>© 2026 AVÉRON – Konzept-Website.<br>
+    Die angezeigten Produkte sind beispielhafte Platzhalter.</small>
+    <small>Kontakt: hello@averon.example<br>
+    Impressum und Datenschutz vor einer Veröffentlichung ergänzen.</small>
+  </div>
+</footer>
+
+<!-- Produktdetails -->
+<div class="overlay" id="productOverlay" onclick="outsideClose(event,'productOverlay')">
+  <div class="modal">
+    <button class="close" onclick="closeProduct()">×</button>
+    <div class="modal-content" id="productDetails"></div>
+  </div>
+</div>
+
+<!-- Warenkorb -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h2>Dein Warenkorb</h2>
+    <button class="close" style="position:static" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total"><strong>Gesamt</strong><strong id="cartTotal">0,00 €</strong></div>
+  <button class="add-btn" onclick="checkoutInfo()">Weiter</button>
+  <p class="checkout-note">Dies ist eine Vorschau. Es werden keine Bestellungen oder Zahlungen verarbeitet.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+ {id:1,name:"Essential Oversized Hoodie",brand:"AVÉRON",category:"Kleidung",price:69.90,tag:"NEW",sizes:["XS","S","M","L","XL"],image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",desc:"Ein cleaner Hoodie mit entspannter Passform und minimalistischem Look."},
+ {id:2,name:"Classic Street Sneaker",brand:"Nike",category:"Schuhe",price:109.90,tag:"STYLE",sizes:["38","39","40","41","42","43","44"],image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",desc:"Sportlicher Sneaker-Look für deinen Alltag."},
+ {id:3,name:"Urban Track Jacket",brand:"Adidas",category:"Kleidung",price:84.90,tag:"TREND",sizes:["S","M","L","XL"],image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",desc:"Eine sportliche Jacke für moderne Streetwear-Outfits."},
+ {id:4,name:"Minimal Leather Bag",brand:"Prada",category:"Accessoires",price:129.90,tag:"SELECTED",sizes:["ONE SIZE"],image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",desc:"Eine minimalistische Tasche als stilvolles Accessoire."},
+ {id:5,name:"Everyday Graphic Tee",brand:"Puma",category:"Kleidung",price:34.90,tag:"BASIC",sizes:["XS","S","M","L","XL"],image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",desc:"Ein vielseitiges T-Shirt für entspannte Outfits."},
+ {id:6,name:"Retro Running Sneaker",brand:"Adidas",category:"Schuhe",price:94.90,tag:"NEW",sizes:["38","39","40","41","42","43"],image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",desc:"Ein sportlicher Klassiker mit Retro-inspiriertem Stil."},
+ {id:7,name:"Premium Knit Sweater",brand:"AVÉRON",category:"Kleidung",price:79.90,tag:"PREMIUM",sizes:["S","M","L","XL"],image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",desc:"Ein schlichter Strickpullover für deinen Alltag."},
+ {id:8,name:"Signature Sunglasses",brand:"Gucci",category:"Accessoires",price:59.90,tag:"DETAIL",sizes:["ONE SIZE"],image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",desc:"Eine markante Sonnenbrillen-Optik als Outfit-Detail."},
+ {id:9,name:"Relaxed Cargo Pants",brand:"AVÉRON",category:"Kleidung",price:74.90,tag:"TREND",sizes:["S","M","L","XL"],image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",desc:"Lässige Hose mit modernem Streetwear-Charakter."},
+ {id:10,name:"Court Classic Sneaker",brand:"Puma",category:"Schuhe",price:89.90,tag:"CLASSIC",sizes:["38","39","40","41","42","43","44"],image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",desc:"Ein cleaner Sneaker für viele verschiedene Looks."},
+ {id:11,name:"Everyday Cap",brand:"Nike",category:"Accessoires",price:24.90,tag:"BASIC",sizes:["ONE SIZE"],image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",desc:"Eine schlichte Cap für einen sportlichen Style."},
+ {id:12,name:"Modern Denim Jacket",brand:"AVÉRON",category:"Kleidung",price:99.90,tag:"SELECTED",sizes:["S","M","L","XL"],image:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=80",desc:"Eine vielseitige Denim-Jacke mit zeitlosem Charakter."}
+];
+
+let category="Alle";
+let favorites=[];
+let cart=[];
+let selectedProduct=null;
+let selectedSize="";
+
+const euro = n => n.toLocaleString("de-DE",{style:"currency",currency:"EUR"});
+
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const brand=document.getElementById("brandFilter").value;
+ let list=products.filter(p=>
+  (category==="Alle"||p.category===category)&&
+  (brand==="Alle"||p.brand===brand)&&
+  (p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query)
+ );
+ const sort=document.getElementById("sortFilter").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+
+ document.getElementById("resultCount").textContent=list.length+" Produkte";
+ const grid=document.getElementById("productGrid");
+ if(!list.length){
+  grid.innerHTML='<div class="empty">Keine passenden Produkte gefunden.</div>';
+  return;
+ }
+ grid.innerHTML=list.map(p=>`
+  <article class="product-card">
+   <div class="product-image">
+    <img src="${p.image}" alt="${p.name}" loading="lazy">
+    <span class="tag">${p.tag}</span>
+    <button class="heart ${favorites.includes(p.id)?"active":""}" onclick="toggleFavorite(${p.id})" aria-label="Favorit">
+     ${favorites.includes(p.id)?"♥":"♡"}
+    </button>
+   </div>
+   <div class="product-info">
+    <div class="brand">${p.brand}</div>
+    <h3>${p.name}</h3>
+    <div class="product-bottom">
+     <span class="price">${euro(p.price)}</span>
+     <button class="details-btn" onclick="openProduct(${p.id})">Ansehen</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  const match=[...document.querySelectorAll(".filter-btn")].find(b=>b.textContent===value);
+  if(match)match.classList.add("active");
+ }
+ renderProducts();
+}
+
+function toggleFavorite(id){
+ if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);
+ else favorites.push(id);
+ document.getElementById("favCount").textContent=favorites.length;
+ renderProducts();
+ showToast("Favoriten aktualisiert");
+}
+
+function showFavorites(){
+ category="Alle";
+ document.getElementById("brandFilter").value="Alle";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+ document.querySelector(".filter-btn").classList.add("active");
+ const grid=document.getElementById("productGrid");
+ const list=products.filter(p=>favorites.includes(p.id));
+ document.getElementById("resultCount").textContent=list.length+" Favoriten";
+ if(!list.length){grid.innerHTML='<div class="empty">Du hast noch keine Favoriten gespeichert.</div>';return;}
+ grid.innerHTML=list.map(p=>`
+  <article class="product-card">
+   <div class="product-image"><img src="${p.image}" alt="${p.name}"><button class="heart active" onclick="toggleFavorite(${p.id});showFavorites()">♥</button></div>
+   <div class="product-info"><div class="brand">${p.brand}</div><h3>${p.name}</h3>
+   <div class="product-bottom"><span class="price">${euro(p.price)}</span><button class="details-btn" onclick="openProduct(${p.id})">Ansehen</button></div></div>
+  </article>`).join("");
+ document.getElementById("shop").scrollIntoView();
+}
+
+function openProduct(id){
+ selectedProduct=products.find(p=>p.id===id);
+ selectedSize="";
+ document.getElementById("productDetails").innerHTML=`
+  <div class="detail-layout">
+   <img src="${selectedProduct.image}" alt="${selectedProduct.name}">
+   <div>
+    <div class="brand">${selectedProduct.brand}</div>
+    <h2>${selectedProduct.name}</h2>
+    <h3>${euro(selectedProduct.price)}</h3>
+    <p>${selectedProduct.desc}</p>
+    <strong>Größe auswählen</strong>
+    <div class="size-list">
+     ${selectedProduct.sizes.map(s=>`<button class="size-btn" onclick="chooseSize('${s}',this)">${s}</button>`).join("")}
+    </div>
+    <button class="add-btn" onclick="addToCart()">IN DEN WARENKORB</button>
+   </div>
+  </div>`;
+ document.getElementById("productOverlay").classList.add("show");
+}
+function chooseSize(size,button){
+ selectedSize=size;
+ document.querySelectorAll(".size-btn").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+function closeProduct(){document.getElementById("productOverlay").classList.remove("show")}
+function outsideClose(event,id){if(event.target.id===id)document.getElementById(id).classList.remove("show")}
+
+function addToCart(){
+ if(!selectedSize){showToast("Bitte wähle zuerst eine Größe.");return;}
+ cart.push({id:selectedProduct.id,size:selectedSize});
+ updateCart();
+ closeProduct();
+ showToast("Zum Warenkorb hinzugefügt");
+}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.length;
+ const items=document.getElementById("cartItems");
+ if(!cart.length){items.innerHTML='<p style="color:var(--muted);padding:25px 0">Dein Warenkorb ist noch leer.</p>';}
+ else{
+  items.innerHTML=cart.map((item,index)=>{
+   const p=products.find(x=>x.id===item.id);
+   return `<div class="cart-item">
+    <img src="${p.image}" alt="${p.name}">
+    <div style="flex:1"><strong>${p.name}</strong><p>Größe: ${item.size}</p><strong>${euro(p.price)}</strong><br>
+    <button class="remove-btn" onclick="removeCart(${index})">Entfernen</button></div>
+   </div>`;
+  }).join("");
+ }
+ const total=cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price,0);
+ document.getElementById("cartTotal").textContent=euro(total);
+}
+function removeCart(index){cart.splice(index,1);updateCart()}
+function openCart(){document.getElementById("cartDrawer").classList.add("show")}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("show")}
+function checkoutInfo(){
+ showToast("Bestellungen und Zahlungen sind noch nicht aktiviert.");
+}
+function showToast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2200);
+}
+document.getElementById("favCount").textContent=favorites.length;
+updateCart();
+renderProducts();
+</script>
+</body>
+</html>
